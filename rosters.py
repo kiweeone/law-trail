@@ -12,7 +12,10 @@ FOLDER_TO_ID = {"47": 57, "48": 58, "49": 59, "50": 60, "51": 61, "52": 62}
 
 
 def _assemblies():
-    arch = {a["A_ns_id"]: a for a in pbg.get("archive/bg")}
+    arch_list = pbg.get("archive/bg")
+    if not arch_list:
+        raise RuntimeError(f"parliament.bg did not answer: {pbg.LAST_ERROR}")
+    arch = {a["A_ns_id"]: a for a in arch_list}
     out = {}
     for f, i in FOLDER_TO_ID.items():
         a = arch.get(i, {})

@@ -1,4 +1,5 @@
 """Fetch and parse State Gazette (ДВ) material pages by idMat."""
+import pbg
 import html, json, re, sys, time, pathlib, concurrent.futures as cf
 import urllib.request
 
@@ -13,7 +14,7 @@ def fetch(i):
         return p.read_text(encoding="utf-8", errors="replace")
     for attempt in range(3):
         try:
-            with urllib.request.urlopen(URL.format(i), timeout=30) as r:
+            with pbg.open_url(URL.format(i), timeout=30) as r:
                 s = r.read().decode("utf-8", errors="replace")
             p.write_text(s, encoding="utf-8")
             return s

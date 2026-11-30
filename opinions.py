@@ -16,7 +16,8 @@ def fetch_text(path):
     url = "https://www.parliament.bg" + urllib.parse.quote(path)
     try:
         if not p.exists():
-            urllib.request.urlretrieve(url, p)
+            with pbg.open_url(url, timeout=60) as r:
+                p.write_bytes(r.read())
         if p.suffix.lower() == ".pdf":
             t = subprocess.run(["pdftotext", "-layout", str(p), "-"], capture_output=True, text=True, timeout=60).stdout
         elif p.suffix.lower() == ".docx":

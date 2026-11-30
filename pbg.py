@@ -6,16 +6,28 @@ RAW = pathlib.Path(__file__).parent / "raw" / "pbg"
 RAW.mkdir(parents=True, exist_ok=True)
 
 
+# parliament.bg answers the default Python client ("Python-urllib") with HTTP 500, so every request names itself
+UA = {"User-Agent": "Mozilla/5.0 (compatible; LawTrail/1.0; +https://www.lawtrail.eu)"}
+LAST_ERROR = None
+
+
 def _req(url, data=None):
+    global LAST_ERROR
     req = urllib.request.Request(url, data=json.dumps(data).encode() if data is not None else None,
-                                 headers={"Content-type": "application/json"})
+                                 headers={"Content-type": "application/json", **UA})
     for attempt in range(3):
         try:
             with urllib.request.urlopen(req, timeout=60) as r:
                 return json.loads(r.read().decode("utf-8"))
-        except Exception:
+        except Exception as e:
+            LAST_ERROR = f"{url}: {type(e).__name__}: {e}"
             time.sleep(2 * (attempt + 1))
     return None
+
+
+def open_url(url, timeout=40):
+    """GET with the shared User-Agent (State Gazette pages, bill files)."""
+    return urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout)
 
 
 def cached(name, fn):

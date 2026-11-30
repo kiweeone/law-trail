@@ -1,4 +1,5 @@
 """Crawl State Gazette issue contents pages (materiali.faces?idObj=N) and list National Assembly materials."""
+import pbg
 import html, json, pathlib, re, sys, time, urllib.request, concurrent.futures as cf
 HERE = pathlib.Path(__file__).parent
 RAW = HERE / "raw" / "dvidx"
@@ -14,7 +15,7 @@ def fetch(o, fresh=False):
         return p.read_text(encoding="utf-8", errors="replace")
     for a in range(3):
         try:
-            with urllib.request.urlopen(URL.format(o), timeout=40) as r:
+            with pbg.open_url(URL.format(o), timeout=40) as r:
                 s = r.read().decode("utf-8", errors="replace")
             p.write_text(s, encoding="utf-8"); return s
         except Exception:
