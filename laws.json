@@ -1,5 +1,53 @@
 [
  {
+  "idMat": 247805,
+  "dv_issue": 109,
+  "dv_date": "4.12.2026",
+  "title": "Закон за изменение и допълнение на Закона за забрана на химическото оръжие и за контрол на токсичните химически вещества и техните прекурсори",
+  "amends": "Закон за забрана на химическото оръжие и за контрол на токсичните химически вещества и техните прекурсори",
+  "assembly": 52,
+  "adopted": "2026-11-19",
+  "body_chars": 4520,
+  "pzr_chars": 711,
+  "pzr_other_laws": [],
+  "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=247805",
+  "dv_year": 2026,
+  "match_method": "bill_first",
+  "ns": "52",
+  "bill_id": 167206,
+  "bill_sign": "52-602-01-25",
+  "bill_date": "2026-07-20",
+  "sponsors_mp": [],
+  "sponsor_cabinet": true,
+  "committees": [
+   [
+    "Комисия по икономическа политика, инвестиции и индустрия",
+    "водеща"
+   ]
+  ],
+  "stakeholder_opinions": [],
+  "bill_url": "https://www.parliament.bg/bg/bills/ID/167206",
+  "second_reading": {
+   "report_id": 24394,
+   "committee": "Комисия по икономическа политика, инвестиции и индустрия",
+   "report_date": "2026-11-16",
+   "report_chars": 7878,
+   "proposals": [],
+   "committee_new_paras": []
+  },
+  "tl": {
+   "sub": "2026-07-20",
+   "r1c": "2026-09-10",
+   "r1": "2026-09-24",
+   "dl": "2026-10-01",
+   "r2c": "2026-11-16",
+   "r2": "2026-11-19",
+   "dv": "2026-12-04"
+  },
+  "attendees": "",
+  "opinions": []
+ },
+ {
   "idMat": 247514,
   "dv_issue": 106,
   "dv_date": "24.11.2026",
