@@ -183,7 +183,7 @@ def law_line(l, n_ops, n_fp):
 
 def write_report(report, ok=True):
     lines = [f"## Law Trail update — {TODAY}", "", ("**Result: OK**" if ok else "**Result: STOPPED, nothing was published**"), ""]
-    for k, label in (("bills", "Bills of the sitting assembly"), ("gazette", "State Gazette"), ("people", "MPs")):
+    for k, label in (("bills", "Bills of the sitting assembly"), ("gazette", "State Gazette"), ("people", "MPs"), ("votes", "Plenary votes")):
         if k in report:
             lines.append(f"- {label}: {report[k]}")
     lines += ["", f"### New laws: {len(report.get('new', []))}"] + [f"- {x}" for x in report.get("new", [])]
@@ -255,6 +255,13 @@ def run():
         allp = jload("crossparty.json", []) + pairs
         allp.sort(key=lambda e: -e["shared"])
         jsave("crossparty.json", allp)
+    if new_laws:   # party votes on the new laws; a failure here only warns
+        try:
+            import votes
+            vs = votes.run(new_laws, only={str(l["idMat"]) for l in new_laws})
+            report["votes"] = f"plenary votes found for {sum(bool(vs.get(str(l['idMat']))) for l in new_laws)} of {len(new_laws)} new laws"
+        except Exception as e:
+            report["warnings"].append(f"votes: {type(e).__name__}: {e}")
     jsave("dv_ns_index.json", index, indent=None)
     state.save(state.BILLS, sorted(bills.values(), key=lambda b: b["id"]))
 

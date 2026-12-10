@@ -235,6 +235,8 @@ def main():
             ops_by_bill[o.get("law_bill", o["bill_id"])].append({"org": n, "t": t, "d": o["date"], "u": "https://www.parliament.bg" + o["path"]})
 
     # ---- laws: summary in the page, detail per assembly file
+    vp = HERE / "votes.json"
+    VOTES = json.loads(vp.read_text(encoding="utf-8")) if vp.exists() else {}
     LAWS, DETAIL = [], collections.defaultdict(dict)
     for l in sorted(laws, key=lambda l: (l.get("adopted") or "", l["idMat"]), reverse=True):
         sr = l.get("second_reading") or {}
@@ -260,6 +262,7 @@ def main():
         DETAIL[l["ns"]][str(l["idMat"])] = {
             "pt": [p["text"][:420] for p in props], "pw": [p["proposers"] for p in props], "doc": [p["doc"] for p in props],
             "att": l.get("attendees", "")[:900], "al": aligned,
+            "vt": [{"s": v["s"], "d": v["d"], "sub": v["sub"][:160], "src": v.get("src", ""), "g": v["g"]} for v in VOTES.get(str(l["idMat"]), [])],
             "bl": [{"lb": b["label"], "k": b["kind"], "d": b.get("diff") if b["kind"] != "unchanged" else None,
                     "ins": b.get("ins", 0), "del": b.get("dele", 0), "fp": b.get("fp", []),
                     "acc": [k for k in b.get("props", []) if aligned and k < len(props) and props[k]["outcome"] in OK],
@@ -365,6 +368,7 @@ def main():
         "no_report": sum(1 for l in laws if not l.get("second_reading")),
         "no_report_ratif": sum(1 for l in laws if not l.get("second_reading") and (l.get("title") or "").startswith("Закон за ратифициране")),
         "fp_first": sum(1 for f in FP if f["tier"] == "strong" and f["order"] == "opinion_first"),
+        "votes": sum(1 for L_ in LAWS if VOTES.get(str(L_["id"]))),
         "people": len(mps), "mandates": sum(len(m["mand"]) for m in mps.values()),
         "sh_pct": round(100 * stats["sh"] / max(1, len(mps)), 1),
         "inadm": sum(p["o"] == "inadmissible_out_of_scope" for p in P),

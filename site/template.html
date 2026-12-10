@@ -312,6 +312,10 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .frow .bars3{display:flex;height:22px;border-radius:6px;overflow:hidden;background:var(--bg)}
 .frow .bars3 span{display:block;height:100%}
 .frow .n{font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap}
+.vote{display:grid;gap:10px}.vote .vh{margin:0;font-size:14px}.vote .vh a{font-size:13px}
+.vote .vt{margin:0;font-size:13px;color:var(--muted)}
+.allv summary{cursor:pointer;font-size:13.5px;font-weight:600}
+.allv ol{margin:10px 0 0;padding-left:22px;display:grid;gap:8px;font-size:13.5px}.allv li span.small{display:block;margin-top:2px}
 @media (max-width:560px){.frow{grid-template-columns:1fr auto}.frow .bars3{grid-column:1/-1;grid-row:2}}
 .sw-ok{background:var(--ok)} .sw-ok2{background:color-mix(in srgb,var(--ok) 55%,var(--surface))} .sw-bad{background:var(--bad)} .sw-warn{background:var(--warn)} .sw-mute{background:color-mix(in srgb,var(--muted) 45%,var(--surface))}
 .pmap{display:flex;flex-wrap:wrap;gap:4px}
@@ -337,6 +341,13 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .asmpills{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
 .asmpills button{background:var(--surface);color:var(--ink);border:1px solid transparent;border-radius:999px;padding:6px 12px;cursor:pointer;font-size:13.5px}
 .asmpills button[aria-pressed="true"]{background:var(--s);color:#fff}
+.tpchips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tpchips .lbl{font-size:13px;font-weight:600;margin-right:4px}
+.tpchips button{display:inline-flex;align-items:center;gap:6px;background:var(--surface);color:var(--ink);border:1px solid transparent;border-radius:999px;padding:5px 11px 5px 9px;cursor:pointer;font-size:13px}
+.tpchips button svg{width:16px;height:16px;flex:none}
+.tpchips button .n{font-size:11.5px;opacity:.65;font-variant-numeric:tabular-nums}
+.tpchips button[aria-pressed="true"]{background:var(--ink);color:var(--surface)}
+@media (max-width:640px){.tpchips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-4px;padding:2px 4px}.tpchips::-webkit-scrollbar{display:none}.tpchips button,.tpchips .lbl{flex:none}}
 .asmhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin-top:6px}
 .asmhead h2{font:700 19px/1.2 var(--display);margin:0}
 .asmhead span{color:var(--muted);font-size:13.5px}
@@ -438,6 +449,8 @@ dialog.tldr .tf{font-size:13px;color:var(--muted);margin:0}
 .note.dispute a{color:inherit;font-weight:600}
 footer #footContact a{color:inherit;font-weight:600}
 .jumps{display:flex;flex-wrap:wrap;gap:10px}
+.sharebtn{display:inline-flex;align-items:center;gap:6px;background:transparent;border:1px solid var(--rule);color:inherit;border-radius:999px;padding:5px 12px;font:inherit;font-size:13.5px;cursor:pointer}
+.sharebtn svg{width:15px;height:15px}
 .jump.ghost{background:transparent;color:var(--ink);border:1px solid var(--rule)}
 .hsearch{flex:none;max-width:720px;width:100%}
 .hsearch input{font-size:16.5px;padding:15px 18px 15px 44px;border:1.5px solid var(--ink);background:var(--surface)}
@@ -607,6 +620,7 @@ details.why .rules{border-top:0;padding-top:0}
   <div class="hero"><p class="kick"><i></i><span data-en="Laws">Закони</span></p><h1 id="h-law" data-en="What changed, and how?">Какво се промени и как?</h1>
    <p data-en="Every law promulgated in the State Gazette in the period, traced to its bill on parliament.bg. Law titles are shown in the original Bulgarian.">Всеки закон, обнародван в Държавен вестник през периода, проследен до законопроекта му на parliament.bg.</p><p class="how" data-en="Open a law to see its sponsors, the opinions, the changes to other laws and every amendment for the second vote.">Отворете закон, за да видите вносителите, становищата, промените в други закони и всяко предложение за второ гласуване.</p>
    <div class="asmpills" id="lawAsm"></div>
+   <div class="tpchips" id="lawTp" role="group" aria-label="Тема" data-en-aria="Topic"></div>
    <div class="nums" id="lawNums"></div></div>
   <div id="ledger" style="display:grid;gap:14px"></div>
 </section>
@@ -618,6 +632,9 @@ details.why .rules{border-top:0;padding-top:0}
     <div class="steps" id="lpSteps"></div>
     <div style="overflow-x:auto"><div style="min-width:520px"><div class="strip2" id="lpStrip"></div></div></div>
     <div class="oplist" id="lpOpLegend"></div>
+  </div>
+  <div class="panel2" id="lpVotesWrap"><h2 data-en="How the groups voted">Как гласуваха групите</h2><p class="lead" data-en="The plenary votes on this law's text, by parliamentary group. Procedural votes and votes on individual MPs' amendments are left out.">Гласуванията в пленарна зала по текста на закона, по парламентарни групи. Процедурните гласувания и гласуванията по отделни предложения на депутати не са включени.</p>
+    <div id="lpVotes" style="display:grid;gap:18px"></div>
   </div>
   <div class="panel2"><h2 data-en="Who proposed what, and what passed">Кой предложи и какво мина</h2><p class="lead" data-en="Amendments for the second vote by parliamentary group, and the committee's decision on them.">Предложенията за второ гласуване по парламентарни групи и решението на комисията по тях.</p>
     <div class="flowrows" id="lpFlow"></div>
@@ -636,7 +653,7 @@ details.why .rules{border-top:0;padding-top:0}
 
 </div></main>
 <footer><div class="wrap">
-  <span data-en="Sources: State Gazette (dv.parliament.bg); National Assembly (parliament.bg): bills, committee reports, MP profiles and opinions (scanned ones read with OCR); company ties from ЩРАК by BIRD.BG.">Източници: Държавен вестник (dv.parliament.bg); Народно събрание (parliament.bg): законопроекти, доклади на комисии, профили на депутати и становища (сканираните са разчетени с OCR); връзки с фирми от ЩРАК на BIRD.BG.</span>
+  <span data-en="Sources: State Gazette (dv.parliament.bg); National Assembly (parliament.bg): bills, committee reports, plenary votes, MP profiles and opinions (scanned ones read with OCR); company ties from ЩРАК by BIRD.BG.">Източници: Държавен вестник (dv.parliament.bg); Народно събрание (parliament.bg): законопроекти, доклади на комисии, гласувания в зала, профили на депутати и становища (сканираните са разчетени с OCR); връзки с фирми от ЩРАК на BIRD.BG.</span>
   <span id="foot"></span>
   <span id="footContact"></span>
 </div></footer>
@@ -644,7 +661,7 @@ details.why .rules{border-top:0;padding-top:0}
 <div class="scrim" id="scrim" hidden></div>
 <dialog class="tldr" id="tldr" aria-labelledby="tldrH"></dialog>
 <aside class="drawer" id="drawer" hidden role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
-  <div class="bar2"><button class="iconbtn" id="dBack" data-en="← Back">← Назад</button><span class="sp"></span><button class="iconbtn" id="dClose" data-en="Close ✕">Затвори ✕</button></div>
+  <div class="bar2"><button class="iconbtn" id="dBack" data-en="← Back">← Назад</button><span class="sp"></span><button class="iconbtn sharebtn" type="button" data-share data-en="Share">Сподели</button><button class="iconbtn" id="dClose" data-en="Close ✕">Затвори ✕</button></div>
   <div class="dhead" id="drawerHead"></div>
   <div class="content" id="drawerBody"></div>
 </aside>
@@ -718,7 +735,7 @@ const DET = {};
 const detail = ns => DET[ns] ||= fetch(`detail-${ns}.json`).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); });
 
 // ---------- filters
-const F = {ns:"", party:"", type:"", law:"", sig:""};
+const F = {ns:"", party:"", type:"", law:"", sig:"", tp:""};
 const fNs=$("fNs"), fParty=$("fParty"), fType=$("fType"), fLaw=$("fLaw"), fSig=$("fSig"), fClear=$("fClear");
 let partyKey = null, lawKey = null;
 function fillStatic(){
@@ -744,7 +761,7 @@ const sigLaw = l => !F.sig || (F.sig==="fp" ? hasFp.has(l.id) : F.sig==="conf" ?
 const fpOk = f => (!F.ns || f.ns===F.ns) && inPartyAt(f.ids, f.ns) && (!F.type || f.ot===F.type) && (!F.law || f.law==F.law) && (!F.sig || F.sig==="fp" || (F.sig==="biz" ? f.ids.some(biz) : sigLaw(LAW[f.law])));
 const lawOk = l => (!F.ns || l.ns===F.ns) && (!F.law || l.id==F.law) && sigLaw(l)
   && (!F.party || l.props.some(p=>propInParty(p,l.ns)) || inPartyAt(l.spi,l.ns))
-  && (!F.type || l.ops.some(o=>o.t===F.type));
+  && (!F.type || l.ops.some(o=>o.t===F.type)) && (!F.tp || l.tp.includes(F.tp));
 const mpOk = id => { const m=MP[id];
   if (F.ns && !(F.ns in m.as)) return false;
   if (F.party){ const [pns,pg]=pparse(F.party); if (m.as[pns]!==pg) return false; }
@@ -814,6 +831,16 @@ function fpCard(fs){
   </article>`;
 }
 const tpName = k => (D.topics[k]||{})[LANG] || k;
+const ico = d => `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const TPI = {energy:ico('<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>'), health:ico('<path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-3 4.5 4.5 0 0 1 8 3c0 6-8 11-8 11z"/>'),
+  construction:ico('<path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/>'), agri:ico('<path d="M12 21V9M12 13c-4 0-6-3-6-6 4 0 6 3 6 6zM12 11c0-4 2-7 6-7 0 4-2 7-6 7z"/>'),
+  transport:ico('<rect x="3" y="6" width="13" height="10" rx="1"/><path d="M16 9h3l2 3v4h-5"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/>'),
+  finance:ico('<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/>'),
+  media:ico('<rect x="3" y="5" width="18" height="12" rx="1.5"/><path d="M8 21h8M12 17v4"/>'), gambling:ico('<rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1"/><circle cx="15" cy="15" r="1"/><circle cx="15" cy="9" r="1"/><circle cx="9" cy="15" r="1"/>'),
+  tourism:ico('<path d="M4 20h16M6 20l6-14 6 14M9 13h6"/>'), tech:ico('<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M2 20h20"/>'),
+  waste:ico('<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>'), education:ico('<path d="M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5"/>'),
+  law:ico('<path d="M12 3v18M5 21h14M6 7h12M6 7l-3 7h6zM18 7l-3 7h6z"/>'), sport:ico('<circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/>'),
+  security:ico('<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/>'), culture:ico('<path d="M4 4h16v6a8 8 0 0 1-16 0zM9 9h.01M15 9h.01M9 13c1.5 1.5 4.5 1.5 6 0"/>')};
 const CST = () => ({active:T("ролята е действала тогава","role held at the time"), undated:T("ролята е без дата","role not dated"), ended:T("ролята е приключила малко преди това","role ended shortly before")});
 const period = x => x.f ? (x.to ? `${x.f.slice(0,4)}–${x.to.slice(0,4)}` : T(`от ${x.f.slice(0,4)} г.`,`since ${x.f.slice(0,4)}`)) : "";
 function cfCard(c){
@@ -831,7 +858,7 @@ function lawTile(l){
    <span class="kicker">${nsLabel(l.ns)} · ${T("ДВ бр.","SG No.")} ${l.iss}${l.dvd?` · ${esc(dvd(l.dvd))}`:`/${l.dvy||""}`}</span>
    <span class="t" lang="bg">${esc(shortLaw(l.t))}</span>
    <span class="kpis"><span><b>${l.props.length}</b>${T("предложения","amendments")}</span><span><b>${acc}</b>${T("приети","accepted")}</span><span><b>${l.ops.length}</b>${T("становища","opinions")}</span></span>
-   <span class="badges">${hasFp.has(l.id)?`<span class="pill t-strong">${T("копиран текст","copied text")}</span>`:""}${lateLaw(l)?`<span class="pill or-added_at_second_reading">${T("късна промяна","late change")}</span>`:""}${inadmLaw(l)?`<span class="pill o-inadmissible_out_of_scope">${T("недопустими","inadmissible")}</span>`:""}${cfLaw.has(l.id)?`<span class="pill why">${T("сектор на депутат","MP's own sector")}</span>`:""}${l.other.length?`<span class="pill o-unclear">${T(`променя ${l.other.length} ${pl(l.other.length,"друг закон","други закона")}`,`changes ${l.other.length} other ${pl(l.other.length,"law","laws")}`)}</span>`:""}</span>
+   <span class="badges">${l.tp.slice(0,1).map(t=>`<span class="pill tp">${esc(tpName(t))}</span>`).join("")}${hasFp.has(l.id)?`<span class="pill t-strong">${T("копиран текст","copied text")}</span>`:""}${lateLaw(l)?`<span class="pill or-added_at_second_reading">${T("късна промяна","late change")}</span>`:""}${inadmLaw(l)?`<span class="pill o-inadmissible_out_of_scope">${T("недопустими","inadmissible")}</span>`:""}${cfLaw.has(l.id)?`<span class="pill why">${T("сектор на депутат","MP's own sector")}</span>`:""}${l.other.length?`<span class="pill o-unclear">${T(`променя ${l.other.length} ${pl(l.other.length,"друг закон","други закона")}`,`changes ${l.other.length} other ${pl(l.other.length,"law","laws")}`)}</span>`:""}</span>
   </button>`;
 }
 const chipEx = (inner) => `<span class="chip" style="cursor:default;padding:2px 8px">${inner}</span>`;
@@ -947,6 +974,8 @@ function render(){
   // laws
   $("lawNums").innerHTML = `<div><b>${laws.length}</b><span>${T("закони","laws")}</span></div><div><b>${fmt(props.length)}</b><span>${T("предложения","amendments")}${F.party?T(" от "," by ")+esc(gn(pparse(F.party)[1])):""}</span></div><div><b>${pct(accN,props.length)}%</b><span>${T("приети","accepted")}</span></div><div><b>${laws.filter(l=>hasFp.has(l.id)).length}</b><span>${T("с копиран текст","with copied text")}</span></div>`;
   $("lawAsm").innerHTML = `<button data-setns="" aria-pressed="${!F.ns}">${T("Всички","All")}</button>` + D.asm.map(a=>`<button data-setns="${a.ns}" aria-pressed="${a.ns===F.ns}">${NSO[a.ns]} · ${a.laws}</button>`).join("");
+  { const base = D.laws.filter(l=>(!F.ns || l.ns===F.ns)), n = {}; base.forEach(l=>l.tp.forEach(t=>n[t]=(n[t]||0)+1));
+    $("lawTp").innerHTML = `<span class="lbl">${T("Тема","Topic")}</span>` + Object.keys(D.topics).filter(t=>n[t]).sort((a,b)=>n[b]-n[a]).map(t=>`<button type="button" data-settp="${t}" aria-pressed="${F.tp===t}">${TPI[t]||""}${esc(tpName(t))}<span class="n">${n[t]}</span></button>`).join(""); }
   $("ledger").innerHTML = D.asm.map(a=>{ const ls = laws.filter(l=>l.ns===a.ns); if(!ls.length) return "";
     const open = F.ns || openAsm.has(a.ns), shown = open ? ls : ls.slice(0,9);
     return `<div class="asmhead"><h2>${nsLong(a.ns)}</h2><span>${yrs(a)} · ${ls.length} ${T(pl(ls.length,"закон","закона"),pl(ls.length,"law","laws"))}</span></div><div class="grid">${shown.map(lawTile).join("")}</div>${shown.length<ls.length?`<button class="morebtn" data-openasm="${a.ns}">${T(`Покажи всички ${ls.length}`,`Show all ${ls.length}`)}</button>`:""}`; }).join("") || `<p class="empty">${T("Няма закони, които отговарят на филтрите.","No laws match the filters.")}</p>`;
@@ -956,7 +985,7 @@ function render(){
   if (base !== null) setHash(base, true);   // keep the filters in the address
   // filter UI
   for (const [el,v] of [[fNs,F.ns],[fParty,F.party],[fType,F.type],[fLaw,F.law],[fSig,F.sig]]) { el.value=v; el.classList.toggle("set", !!v); }
-  const nf = [F.ns,F.party,F.type,F.law,F.sig].filter(Boolean).length;
+  const nf = [F.ns,F.party,F.type,F.law,F.sig,F.tp].filter(Boolean).length;
   fClear.hidden = !nf;
   $("fCount").hidden = !nf; $("fCount").textContent = nf;
   $("fBtn").classList.toggle("on", !!nf);
@@ -989,6 +1018,11 @@ function renderMethod(){
        "Between the first and second vote, MPs file amendments. The committee's second-reading report lists every amendment, its authors and the decision: supported, supported in principle, not supported, withdrawn. We read the report automatically and link the authors to the MPs of the same National Assembly."),
      T(`${n(m.resolved_pct)}% от ${n(s.props)} предложения са свързани с конкретен депутат; останалите са показани с името, както е в доклада. При ${n(m.unclear_pct)}% решението не е разчетено и е отбелязано „неясно“. ${m.no_report} закона нямат доклад за второ гласуване; ${m.no_report_ratif} от тях са ратификации на международни договори.`,
        `${n(m.resolved_pct)}% of ${n(s.props)} amendments are linked to a specific MP; the rest show the name as written in the report. For ${n(m.unclear_pct)}% the decision could not be read and is marked "unclear". ${m.no_report} laws have no second-reading report; ${m.no_report_ratif} of them are ratifications of international treaties.`)],
+    [T("Гласуванията","The votes"),
+     T("За всяко заседание parliament.bg публикува таблица с резултатите от всяко гласуване по парламентарни групи. Взимаме заседанията, в които законопроектът е гласуван на първо и второ четене, и запазваме гласуванията по текста му. Процедурните гласувания и тези по отделни предложения на депутати отпадат. На второ четене законът често се гласува част по част, а някои текстове и варианти се отхвърлят. Показваме как е гласувало мнозинството от всяка група при всяка приета част, т.е. текста, който стана закон; отхвърлените са в пълния списък. Броим гласуване за прието, когато гласовете „за“ са повече от „против“ и „въздържал се“ заедно.",
+       "For every sitting, parliament.bg publishes a table with each vote's result by parliamentary group. We take the sittings where the bill was voted at first and second reading and keep the votes on its text. Procedural votes and votes on individual MPs' amendments are left out. At second reading a law is often voted part by part, and some texts and variants are voted down. We show how most of each group voted on each part that passed, i.e. the text that became law; the ones voted down are in the full list. We count a vote as passed when \"for\" outnumbers \"against\" and \"abstained\" together."),
+     T(`Гласуванията са открити за ${n(m.votes)} от ${n(s.laws)} закона. Гласуването се разпознава по заглавието на закона, затова при сходни заглавия има риск от грешка; всяко гласуване води до таблицата в parliament.bg.`,
+       `Votes were found for ${n(m.votes)} of ${n(s.laws)} laws. A vote is recognised by the law's title, so similar titles carry a risk of error; every vote links to the table on parliament.bg.`)],
     [T("Становищата","Opinions"),
      T("Изтегляме всяко становище, публикувано към законопроекта. Сканираните документи разчитаме с OCR, което понякога греши в отделни букви и думи. Организациите са групирани по вид: бизнес, синдикати, професионални организации, държавни институции и граждански организации.",
        "We download every opinion published with the bill. Scanned documents are read with OCR, which sometimes gets single letters or words wrong. Organisations are grouped by type: business, unions, professional bodies, state institutions and civil society."),
@@ -1290,7 +1324,7 @@ function lawPage(l){
   $("lpHero").innerHTML = `<p class="kick"><i></i>${T("Закон","Law")} · ${nsLong(l.ns)} · ${T("ДВ бр.","SG No.")} ${l.iss}${l.dvd?`, ${esc(dvd(l.dvd))}`:`/${l.dvy||""}`}</p><h1 id="lpTitle" lang="bg">${esc(l.t)}</h1>
     ${l.mf?`<p>${T(`Общ законопроект, изготвен от комисията на основата на ${l.mf.length} законопроекта, приети на първо четене:`,`A merged bill, drafted by the committee from ${l.mf.length} bills passed at first reading:`)} ${l.mf.map(m=>`<a href="https://www.parliament.bg/bg/bills/ID/${m.id}" target="_blank" rel="noopener">${esc(m.sign)}</a> (${m.cab&&!m.by.length?T("Министерски съвет","Council of Ministers"):m.by.slice(0,2).map(i=>mpLink(i)).join(", ")+(m.by.length>2?` +${m.by.length-2}`:"")})`).join("; ")}</p>`:""}
     <p>${T(l.mf?"Вносители":"Вносител", l.mf?"Sponsors":"Sponsor")}: ${sponsor}${l.com.length?` · ${T("Водеща комисия","Lead committee")}: <span lang="bg">${esc(l.com[0])}</span>`:""}</p>
-    <div class="links">${l.url?`<a href="${esc(l.url)}" target="_blank" rel="noopener">${T("Текст в ДВ ↗","Text in the State Gazette ↗")}</a>`:""}${l.bill?`<a href="${esc(l.bill)}" target="_blank" rel="noopener">${T("Законопроект","Bill")} ${esc(l.sign)} ↗</a>`:""}<button class="filterlink" data-setlaw="${l.id}">${T("Филтрирай всички изгледи по този закон","Filter all views by this law")}</button></div>`;
+    <div class="links">${l.url?`<a href="${esc(l.url)}" target="_blank" rel="noopener">${T("Текст в ДВ ↗","Text in the State Gazette ↗")}</a>`:""}${l.bill?`<a href="${esc(l.bill)}" target="_blank" rel="noopener">${T("Законопроект","Bill")} ${esc(l.sign)} ↗</a>`:""}<button class="filterlink" data-setlaw="${l.id}">${T("Филтрирай всички изгледи по този закон","Filter all views by this law")}</button><button class="sharebtn" type="button" data-share>${SHARE}${T("Сподели","Share")}</button></div>`;
   const ST2 = [["sub",T("Внесен","Filed")],["r1c",T("Доклад на комисията (I)","Committee report (I)")],["r1",T("Приет на първо четене","Passed first reading")],["dl",T("Срок за предложения","Amendment deadline")],["r2c",T("Доклад на комисията (II)","Committee report (II)")],["r2",T("Приет на второ четене","Passed second reading")],["dv",T("Обнародван в ДВ","Promulgated")]];
   let last = null;
   $("lpSteps").innerHTML = ST2.map(([k,lab],i)=>{ const d = tl[k]; const g = d && last ? days(last,d) : null; if (d) last = d;
@@ -1322,11 +1356,47 @@ function lawPage(l){
   $("lpFlow").innerHTML = rows.length ? rows.map(([g,r])=>`<div class="frow"><span>${esc(gn(g))}</span><span class="bars3" role="img" aria-label="${esc(gn(g))}: ${T(`${r.ok+r.ok2} приети от ${r.n}`,`${r.ok+r.ok2} of ${r.n} accepted`)}">${["ok","ok2","bad","warn","mute"].map(k=>r[k]?`<span class="sw-${k}" style="width:${(r[k]/r.n*100).toFixed(1)}%" title="${r[k]}"></span>`:"").join("")}</span><span class="n">${T(`${r.ok+r.ok2}/${r.n} приети`,`${r.ok+r.ok2}/${r.n} accepted`)}</span></div>`).join("") : `<p class="empty">${T("Няма предложения за второ гласуване.","No amendments for the second vote.")}</p>`;
   curDet = null;
   $("lpMap").innerHTML = ""; $("lpBlocks").innerHTML = `<p class="loading">${T("Зареждане на текстовете…","Loading the texts…")}</p>`;
-  $("lpMore").innerHTML = `<p class="loading">${T("Зареждане…","Loading…")}</p>`;
+  $("lpMore").innerHTML = $("lpVotes").innerHTML = `<p class="loading">${T("Зареждане…","Loading…")}</p>`;
   const want = l.id;
   detail(l.ns).then(all=>{ if (curLaw !== want) return; curDet = all[String(l.id)] || {pt:[],pw:[],bl:[],al:false,att:""};
-    renderBlocks(l, curDet); $("lpMore").innerHTML = lawBody(l, curDet); })
+    renderBlocks(l, curDet); $("lpMore").innerHTML = lawBody(l, curDet); $("lpVotes").innerHTML = votesHTML(curDet.vt); })
    .catch(()=>{ $("lpBlocks").innerHTML = `<p class="empty">${T("Текстовете не можаха да се заредят. Опреснете страницата.","The texts could not be loaded. Refresh the page.")}</p>`; $("lpMore").innerHTML = ""; });
+}
+const SHARE = `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"/></svg>`;
+async function shareNow(btn){
+  const url = location.href.replace(/^https?:\/\/[^/]+\/?/, "https://www.lawtrail.eu/"), title = (document.getElementById("drawerTitle")?.closest("[hidden]") ? null : document.getElementById("drawerTitle")?.textContent) || $("lpTitle")?.textContent || "Law Trail";
+  try{ if (navigator.share){ await navigator.share({title: title.trim(), url}); return; } }catch(e){ if (e && e.name==="AbortError") return; }
+  try{ await navigator.clipboard.writeText(url); const old = btn.innerHTML; btn.textContent = T("Връзката е копирана","Link copied"); setTimeout(()=>{ btn.innerHTML = old; }, 1600); }
+  catch(e){ window.prompt(T("Копирайте връзката:","Copy the link:"), url); }
+}
+// plenary votes by group: [{s:1|2, d, sub, src, g:[[group, for, against, abstained]]}]
+function votesHTML(vt){
+  if (!vt || !vt.length) return `<p class="empty">${T("Не открихме гласуванията по този закон в данните на parliament.bg.","We could not find this law's votes in parliament.bg's data.")}</p>`;
+  const gname = g => /^НЕ(ЧЛ|З)/.test(g) ? T("Нечленуващи","Independents") : g.replace(/\s*-\s*/g,"-");
+  const bar = parts => { const n = parts.reduce((a,[,v])=>a+v,0) || 1; return `<span class="bars3">${parts.map(([k,v])=>v?`<span class="sw-${k}" style="width:${(v/n*100).toFixed(1)}%"></span>`:"").join("")}</span>`; };
+  const src = v => v.src ? ` <a href="https://www.parliament.bg${esc(v.src)}" target="_blank" rel="noopener">${T("резултати","results")} ↗</a>` : "";
+  const what = v => esc(v.sub.replace(/^(първо|второ) гласуване\s*-?\s*/i,""));
+  const one = (v, label) => { const rows = v.g.filter(([,f,a,b])=>f+a+b); const t = rows.reduce((s,[,f,a,b])=>[s[0]+f,s[1]+a,s[2]+b],[0,0,0]);
+    return `<div class="vote"><p class="vh"><b>${label}</b> · ${dt(v.d)}${v.sub&&what(v)?` · <span lang="bg">${what(v)}</span>`:""}${src(v)}</p>
+      <div class="flowrows">${rows.map(([g,f,a,b])=>`<div class="frow"><span>${esc(gname(g))}</span>${bar([["ok",f],["bad",a],["warn",b]])}<span class="n">${f} · ${a} · ${b}</span></div>`).join("")}</div>
+      <p class="vt">${T(`Общо: ${t[0]} за, ${t[1]} против, ${t[2]} въздържали се`,`Total: ${t[0]} for, ${t[1]} against, ${t[2]} abstained`)}</p></div>`; };
+  const passed = v => { const t=v.g.reduce((s,[,f,a,b])=>[s[0]+f,s[1]+a+b],[0,0]); return t[0] > t[1]; };
+  // a bill that failed at first reading cannot be part of this law: that vote was on a rival bill
+  const first = vt.filter(v=>v.s===1 && passed(v)), second = vt.filter(v=>v.s===2);
+  let h = first.map(v=>one(v, T("Първо гласуване","First vote"))).join("");
+  if (second.length===1) h += one(second[0], T("Второ гласуване","Second vote"));
+  else if (second.length){
+    // what became law is the parts that passed; the rest were texts or variants voted down
+    const ok = second.filter(passed), G = new Map();
+    for (const v of ok) for (const [g,f,a,b] of v.g){ const r = G.get(gname(g)) || {f:0,a:0,b:0,x:0}; const m = Math.max(f,a,b);
+      if (!m) r.x++; else if (f===m) r.f++; else if (a===m) r.a++; else r.b++; G.set(gname(g), r); }
+    const ds = [...new Set(second.map(v=>v.d))].map(dt).join(", "), no = second.length - ok.length;
+    h += `<div class="vote"><p class="vh"><b>${T("Второ гласуване","Second vote")}</b> · ${ds} · ${T(`${second.length} гласувания по текста, част по част${no?`; ${ok.length} приеха текст, ${no} отхвърлиха текст или вариант`:""}`,`${second.length} votes on the text, part by part${no?`; ${ok.length} adopted text, ${no} voted down a text or variant`:""}`)}</p>
+      <div class="flowrows">${[...G].filter(([,r])=>r.f+r.a+r.b).map(([g,r])=>`<div class="frow"><span>${esc(g)}</span>${bar([["ok",r.f],["bad",r.a],["warn",r.b],["mute",r.x]])}<span class="n">${T(`за в ${r.f} от ${ok.length}`,`for in ${r.f} of ${ok.length}`)}</span></div>`).join("")}</div>
+      <p class="vt">${T(`Само приетите части, т.е. текстът, който стана закон. Всеки ред показва как е гласувало мнозинството от групата при всяка от тях.`,`Only the parts that passed, i.e. the text that became law. Each row shows how most of the group voted on each of them.`)}</p>
+      <details class="allv"><summary>${T(`Всяко гласуване (${second.length})`,`Every vote (${second.length})`)}</summary><ol>${second.map(v=>`<li><span lang="bg">${what(v)||"—"}</span> <span class="pill ${passed(v)?"o-supported":"o-rejected"}">${passed(v)?T("прието","passed"):T("отхвърлено","voted down")}</span>${src(v)}<span class="small muted">${v.g.filter(([,f,a,b])=>f+a+b).map(([g,f,a,b])=>`${esc(gname(g))} ${f}/${a}/${b}`).join(" · ")}</span></li>`).join("")}</ol></details></div>`;
+  }
+  return h + `<div class="legend"><span><span class="pill" style="background:var(--ok);color:#fff">${T("за","for")}</span></span><span><span class="pill" style="background:var(--bad);color:#fff">${T("против","against")}</span></span><span><span class="pill" style="background:var(--warn);color:#fff">${T("въздържал се","abstained")}</span></span>${second.length>1?`<span><span class="pill" style="background:color-mix(in srgb,var(--muted) 45%,var(--surface))">${T("не е гласувала","did not vote")}</span></span>`:""}<span>${T("Числата: за · против · въздържали се. Данните са от parliament.bg и може да са непълни.","Numbers: for · against · abstained. From parliament.bg; may be incomplete.")}</span></div>`;
 }
 function renderBlocks(l, det){
   const showAll = $("lpAll").checked;
@@ -1482,6 +1552,8 @@ function go(v, keepScroll){
 }
 document.addEventListener("click", e=>{
   const j = e.target.closest(".jump:not(.ghost)"); if (j){ e.preventDefault(); $("lenses").scrollIntoView({behavior:"smooth",block:"start"}); return; }
+  const shb = e.target.closest("[data-share]"); if (shb){ shareNow(shb); return; }
+  const tq = e.target.closest("[data-settp]"); if (tq){ F.tp = F.tp===tq.dataset.settp ? "" : tq.dataset.settp; render(); return; }
   const sn = e.target.closest("[data-setns]"); if (sn){ F.ns = sn.dataset.setns; if (F.party && pparse(F.party)[0]!==F.ns) F.party=""; render(); return; }
   const oa = e.target.closest("[data-openasm]"); if (oa){ openAsm.add(oa.dataset.openasm); render(); return; }
   const nm_ = e.target.closest("[data-netmp],[data-netco],[data-netclear]"); if (nm_){ e.preventDefault();
@@ -1504,7 +1576,7 @@ for (const [el,k] of [[fNs,"ns"],[fParty,"party"],[fType,"type"],[fLaw,"law"],[f
   if (k==="party" && F.party) F.ns = pparse(F.party)[0];
   if (k==="law" && F.law) F.ns = LAW[F.law]?.ns || F.ns;
   render(); });
-fClear.addEventListener("click", ()=>{ F.ns=F.party=F.type=F.law=F.sig=""; render(); });
+fClear.addEventListener("click", ()=>{ F.ns=F.party=F.type=F.law=F.sig=F.tp=""; render(); });
 const fBtn = $("fBtn"), fPanel = $("fPanel");
 fBtn.addEventListener("click", ()=>{ const open = fPanel.hidden; fPanel.hidden = !open; fBtn.setAttribute("aria-expanded", String(open)); if (open) fNs.focus({preventScroll:true}); });
 // phones: give the screen back to the content while reading, bring the header back on any upward scroll
@@ -1596,7 +1668,7 @@ langBtn.addEventListener("click", ()=>{ LANG = LANG==="en" ? "bg" : "en"; try{ l
 // deep links: #influence etc. pick a view; #mp-ID, #org-N, #law-ID open a record
 function route(){ routing = true; try{ routeInner(); } finally { routing = false; } }
 function routeInner(){ const [h, q=""] = location.hash.slice(1).split("?"); let m;
-  const nf = {ns:"", party:"", type:"", law:"", sig:""};
+  const nf = {ns:"", party:"", type:"", law:"", sig:"", tp:""};
   try{ new URLSearchParams(q).forEach((v,k)=>{ if (k in nf) nf[k] = v; }); }catch(e){}
   if (Object.keys(nf).some(k=>nf[k]!==F[k])){ Object.assign(F, nf); render(); }
   if (VIEWS.includes(h) && h!=="law") { closeDrawer(); if (h==="links") LM.focus=null; go(h); return; }

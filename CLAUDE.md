@@ -17,7 +17,7 @@ amended them, what passed, which organisations filed opinions and where their wo
 - `site/template.html` — the whole UI (single file: CSS, HTML, JS). Bulgarian + English (`T(bg, en)`, `data-en`),
   light/dark, hash routing with history and filters in the URL.
 - Analysis steps: `extract.py` (2nd-reading reports, amendments, outcomes), `influence.py` (text footprints),
-  `diffparse.py` (before/after), `crossparty.py`, `topics.py` (law topics, company sectors), `shtrack_links.py` /
+  `diffparse.py` (before/after), `votes.py` (plenary votes by group, from each sitting's CSV; `votes.json`), `crossparty.py`, `topics.py` (law topics, company sectors), `shtrack_links.py` /
   `shtrack_roles.py` (company ties and dated roles).
 
 ## Rules for this project
